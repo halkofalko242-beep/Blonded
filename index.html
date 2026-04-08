@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bloned - Profile</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #14181c;
+            --bg-secondary: #1c2228;
+            --bg-tertiary: #2c3440;
+            --text-primary: #fff;
+            --text-secondary: #9ab;
+            --text-muted: #667788;
+            --accent-green: #00c030;
+            --accent-green-hover: #00d639;
+            --border-color: #456;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: var(--bg-primary);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .settings-icon {
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .settings-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-secondary);
+            transition: fill 0.2s;
+        }
+
+        .settings-icon:hover svg {
+            fill: var(--text-primary);
+        }
+
+        .username {
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .menu-icon {
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-secondary);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 16px 12px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab.active {
+            color: var(--text-primary);
+            border-bottom-color: var(--accent-green);
+        }
+
+        /* Profile Section */
+        .profile-section {
+            padding: 40px 20px 32px;
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 24px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .title-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.6;
+        }
+
+        .profile-bio {
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            white-space: pre-line;
+        }
+
+        .top-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: lowercase;
+            cursor: pointer;
+            transition: color 0.2s;
+            display: inline-block;
+        }
+
+        .top-label:hover {
+            color: var(--accent-green);
+        }
+
+        /* Section Headers */
+        .section-header {
+            padding: 20px 20px 16px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .section-label {
+            padding: 12px 20px 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: lowercase;
+        }
+
+        /* Favorites Grid */
+        .favorites-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            padding: 0 12px 24px;
+        }
+
+        .poster-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .poster-card:hover {
+            transform: scale(1.05);
+        }
+
+        .poster-card img {
+            width: 100%;
+            aspect-ratio: 2/3;
+            object-fit: cover;
+            display: block;
+            border-radius: 4px;
+        }
+
+        /* Album Cards */
+        .album-card {
+            cursor: pointer;
+            transition: transform 0.2s;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .album-card:hover {
+            transform: scale(1.05);
+        }
+
+        .album-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            border-radius: 4px;
+        }
+
+        .album-name {
+            margin-top: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        /* Song Cards */
+        .song-card {
+            cursor: pointer;
+            transition: transform 0.2s, opacity 0.2s;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .song-card:active {
+            transform: scale(0.95);
+        }
+
+        .song-card.playing {
+            opacity: 0.8;
+        }
+
+        .song-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            border-radius: 4px;
+            
+            
+        }
+        .song-info {
+    margin-top: 6px;
+    text-align: center;
+}
+
+.song-name {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.artist-name {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+/* Hover effect */
+.song-card:hover .song-name {
+    color: var(--accent-green);
+}
+
+.song-card:hover .artist-name {
+    color: var(--text-primary);
+}
+
+/* لما الأغنية تشتغل */
+.song-card.playing .song-name {
+    color: var(--accent-green);
+}
+
+.song-card.playing .artist-name {
+    color: var(--text-primary);
+}
+
+/* تكبير خفيف للصورة */
+.song-card.playing img {
+    transform: scale(1.05);
+    transition: transform 0.3s;
+}
+
+        .play-instruction {
+            text-align: center;
+            padding: 8px 20px 24px;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Ratings Chart */
+        .ratings-section {
+            padding: 0 20px 32px;
+        }
+
+        .star {
+            width: 12px;
+            height: 12px;
+            fill: var(--accent-green);
+        }
+
+        .ratings-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            height: 100px;
+            gap: 4px;
+            margin-bottom: 12px;
+        }
+
+        .bar {
+            flex: 1;
+            background: var(--bg-tertiary);
+            border-radius: 2px 2px 0 0;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+
+        .bar:hover {
+            background: #3a4555;
+        }
+
+        .ratings-labels {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .rating-star-label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 12px;
+        }
+
+        .rating-star-label .star {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* Stats List */
+        .stats-list {
+            background: var(--bg-primary);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .stat-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .stat-value {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .stat-arrow {
+            width: 16px;
+            height: 16px;
+            opacity: 0.5;
+        }
+
+
+        .songs-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .social-strip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 10px 20px 18px;
+            margin-bottom: 72px;
+        }
+
+        .social-link {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        }
+
+        .social-link:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-green);
+            background: var(--bg-tertiary);
+        }
+
+        .social-link svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-secondary);
+        }
+
+        .social-link:hover svg {
+            fill: var(--accent-green);
+        }
+
+        /* Bottom Navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+            z-index: 100;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .nav-item:hover {
+            opacity: 0.8;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            fill: var(--text-secondary);
+        }
+
+        .nav-item.active .nav-icon {
+            fill: var(--accent-green);
+        }
+
+        /* Responsive */
+        @media (max-width: 400px) {
+            .favorites-grid,
+            .activity-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (min-width: 768px) {
+            .favorites-grid,
+            .activity-grid {
+                grid-template-columns: repeat(4, 1fr);
+                max-width: 800px;
+                margin: 0 auto;
+            }
+
+            .profile-section,
+            .section-header,
+            .ratings-section,
+            .more-activity {
+                max-width: 800px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header clickable">
+        <div class="header-left">
+            <div class="username clickable">blonded</div>
+        </div>
+        <div class="menu-icon clickable">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="5" r="2"/>
+                <circle cx="12" cy="12" r="2"/>
+                <circle cx="12" cy="19" r="2"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active clickable">Profile</div>
+        <div class="tab clickable">Diary</div>
+        <div class="tab clickable">Lists</div>
+        <div class="tab clickable">Watchlist</div>
+    </div>
+
+    <!-- Profile Section -->
+    <div class="profile-section">
+        <div class="profile-image clickable">
+            <img src="https://i.imgur.com/AD1cztZ.jpeg" alt="Profile">
+        </div>
+        <div class="profile-title clickable">
+            <svg class="title-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/>
+            </svg>
+            <span>memoria muscolare</span>
+        </div>
+        <div class="profile-bio clickable">I
+just
+like
+films and music
+bruh</div>
+        <a href="https://boxd.it/TEwbw" class="top-label">fav 15 movies</a>
+    </div>
+
+    <!-- Favorites Section -->
+    <div class="section-header">FAVORITES</div>
+    <div class="section-label">fav series</div>
+    <div class="favorites-grid">
+        <a href="https://m.imdb.com/title/tt3032476/?ref_=ext_shr_lnk" class="poster-card">
+            <img src="https://i.imgur.com/Y4JyNCJ.jpeg" alt="Better Call Saul">
+        </a>
+        <a href="https://m.imdb.com/title/tt0903747/?ref_=ext_shr_lnk" class="poster-card">
+            <img src="https://i.imgur.com/Ep9SPGD.jpeg" alt="Breaking Bad">
+        </a>
+        <a href="https://m.imdb.com/title/tt11198330/?ref_=ext_shr_lnk" class="poster-card">
+            <img src="https://i.imgur.com/K5nvNKv.jpeg" alt="House of the Dragon">
+        </a>
+        <a href="https://m.imdb.com/title/tt1190634/?ref_=ext_shr_lnk" class="poster-card">
+            <img src="https://i.imgur.com/RKU5CEG.jpeg" alt="The Boys">
+        </a>
+
+    </div>
+
+    <!-- Favorite Actors Section -->
+    <div class="section-label">favorite actors</div>
+    <div class="favorites-grid">
+        <a href="https://boxd.it/6ze7" class="poster-card">
+            <img src="https://i.imgur.com/swaDpKB.jpeg" alt="Heath Ledger">
+            <div class="album-name">Heath Ledger</div>
+        </a>
+        <a href="https://boxd.it/3siP" class="poster-card">
+            <img src="https://i.imgur.com/LN9dPd2.jpeg" alt="Cillian Murphy">
+            <div class="album-name">Cillian Murphy</div>
+        </a>
+        <a href="https://boxd.it/fHB" class="poster-card">
+            <img src="https://i.imgur.com/3UzMDeR.jpeg" alt="Al Pacino">
+            <div class="album-name">Al Pacino</div>
+        </a>
+        <a href="https://boxd.it/4blJ" class="poster-card">
+            <img src="https://i.imgur.com/mZaS7hl.jpeg" alt="Christian Bale">
+            <div class="album-name">Christian Bale</div>
+        </a>
+    </div>
+
+    <!-- Favorite Directors Section -->
+    <div class="section-label">favorite directors</div>
+    <div class="favorites-grid">
+        <a href="https://boxd.it/324H" class="poster-card">
+            <img src="https://i.imgur.com/qzg1Oe6.jpeg" alt="Christopher Nolan">
+            <div class="album-name">Christopher Nolan</div>
+        </a>
+        <a href="https://boxd.it/324H" class="poster-card">
+            <img src="https://i.imgur.com/qzg1Oe6.jpeg" alt="Christopher Nolan">
+            <div class="album-name">Christopher Nolan</div>
+        </a>
+        <a href="https://boxd.it/324H" class="poster-card">
+            <img src="https://i.imgur.com/qzg1Oe6.jpeg" alt="Christopher Nolan">
+            <div class="album-name">Christopher Nolan</div>
+        </a>
+        <a href="https://boxd.it/324H" class="poster-card">
+            <img src="https://i.imgur.com/qzg1Oe6.jpeg" alt="Christopher Nolan">
+            <div class="album-name">Christopher Nolan</div>
+        </a>
+    </div>
+
+    <!-- Albums Section -->
+    <div class="section-label">fav albums</div>
+    <div class="favorites-grid">
+        <a href="https://open.spotify.com/album/3LO4xSs361lVUfmu09XlIU?si=YRRue4jNQdWu3BqdNvT6Tg" class="album-card">
+            <img src="https://i.imgur.com/OSmqGF7.jpeg" alt="Born to Die">
+            <div class="album-name">Born to Die</div>
+        </a>
+        <a href="https://open.spotify.com/album/6N5Gc4oQGNp05JXfZi8E5H?si=-wHs-OjoQO6Mtp-BhaGf9Q" class="album-card">
+            <img src="https://i.imgur.com/okXR8rh.jpeg" alt="Into">
+            <div class="album-name">Into</div>
+        </a>
+        <a href="https://open.spotify.com/album/1bupWi00723vxZoS7MX9NU?si=SHTUrxdmSbCrsyRUMxtqGA" class="album-card">
+            <img src="https://i.imgur.com/ypHy6zU.jpeg" alt="Dawn FM">
+            <div class="album-name">Dawn FM</div>
+        </a>
+        <a href="https://open.spotify.com/album/6iu2XwoDlKg0VYte9qAbnr?si=4ibElKDGQv-Ik2YPrzU_rQ" class="album-card">
+            <img src="https://i.imgur.com/8pyrwXY.jpeg">
+            <div class="album-name">I LOVE YOU</div>
+        </a>
+    </div>
+
+    <!-- Songs Section -->
+    <div class="section-label">fav songs</div>
+    <div class="favorites-grid songs-grid">
+<div class="song-card" data-audio="https://files.catbox.moe/ubxtk2.mp3">
+    <img src="https://i.imgur.com/Sgpq4f5.jpeg" alt="TWENTIES">
+    
+    <div class="song-info">
+        <div class="song-name">TWENTIES</div>
+        <div class="artist-name">GIVĒON</div>
+    </div>
+</div>
+        <div class="song-card" data-audio="https://files.catbox.moe/ptebn2.mp3">
+            <img src="https://i.imgur.com/W1kVl27.jpeg" alt="Teflon Don">
+            <div class="song-info">
+                <div class="song-name">Teflon Don</div>
+                <div class="artist-name">Future</div>
+            </div>
+        </div>
+       <div class="song-card" data-audio="https://files.catbox.moe/e22qtc.mp3">
+    <img src="https://i.imgur.com/pqZiOyJ.jpeg" alt="Residuals">
+    
+    <div class="song-info">
+        <div class="song-name">Residuals</div>
+        <div class="artist-name">Chris Brown</div>
+    </div>
+</div> 
+        <div class="song-card" data-audio="https://files.catbox.moe/uvajq0.mp3">
+            <img src="https://i.imgur.com/IJp5c7O.jpeg" alt="Never Recover">
+            <div class="song-info">
+                <div class="song-name">Never Recover</div>
+                <div class="artist-name">Lil Baby, Gunna & Drake</div>
+            </div>
+        </div>
+    </div>
+    <div class="play-instruction">press & hold to play</div>
+
+    <!-- Stats List -->
+    <div class="stats-list" style="padding-bottom: 80px;">
+        <div class="stat-item clickable">
+            <div class="stat-label">Films</div>
+            <div class="stat-value">
+                69 / 69 this year
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Diary</div>
+            <div class="stat-value">
+                69 / 69 this year
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Reviews</div>
+            <div class="stat-value">
+                69
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Watchlist</div>
+            <div class="stat-value">
+                69
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Lists</div>
+            <div class="stat-value">
+                69
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Likes</div>
+            <div class="stat-value">
+                69
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Tags</div>
+            <div class="stat-value">
+                69
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Following</div>
+            <div class="stat-value">
+                69
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Followers</div>
+            <div class="stat-value">
+                69
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+        <div class="stat-item clickable">
+            <div class="stat-label">Stats</div>
+            <div class="stat-value">
+                <svg class="stat-arrow" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="social-strip">
+        <a class="social-link" href="https://x.com/mjj1382721" aria-label="X">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18.9 2H21l-6.8 7.7L22 22h-6.6l-5.2-6.8L4.3 22H2.2l7.3-8.3L2 2h6.7l4.8 6.3L18.9 2zm-1.2 18h1.7L7 3.9H5.2L17.7 20z"/>
+            </svg>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/q6m.__?igsh=Y2U4dmFjcXpwNjdx" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5A4.5 4.5 0 1 1 7.5 12 4.5 4.5 0 0 1 12 7.5zm0 2A2.5 2.5 0 1 0 14.5 12 2.5 2.5 0 0 0 12 9.5zm5.75-3.15a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/>
+            </svg>
+        </a>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item clickable">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+            </svg>
+        </div>
+        <div class="nav-item clickable">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+        </div>
+        <div class="nav-item clickable">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+            </svg>
+        </div>
+        <div class="nav-item clickable">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M7 2v11h3v9l7-12h-4l4-8z"/>
+            </svg>
+        </div>
+        <div class="nav-item active clickable">
+            <svg class="nav-icon" viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        // Main link for most elements
+        const mainUrl = 'https://boxd.it/e2aOB';
+        
+        // Make all clickable elements open the main Letterboxd link
+        document.querySelectorAll('.clickable').forEach(element => {
+            // Skip the top-label as it has its own href
+            if (!element.classList.contains('top-label')) {
+                element.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.location.href = mainUrl;
+                });
+            }
+        });
+
+        // Song playback functionality
+        let currentAudio = null;
+        let pressTimer = null;
+        let fadeInterval = null;
+
+        function fadeOutAudio(audio, duration = 500) {
+            if (fadeInterval) clearInterval(fadeInterval);
+            
+            const startVolume = audio.volume;
+            const steps = 20;
+            const stepDuration = duration / steps;
+            const volumeStep = startVolume / steps;
+            let currentStep = 0;
+
+            fadeInterval = setInterval(() => {
+                currentStep++;
+                audio.volume = Math.max(0, startVolume - (volumeStep * currentStep));
+                
+                if (currentStep >= steps) {
+                    clearInterval(fadeInterval);
+                    audio.pause();
+                    audio.currentTime = 0;
+                    audio.volume = 1;
+                }
+            }, stepDuration);
+        }
+
+        document.querySelectorAll('.song-card').forEach(card => {
+            let audio = null;
+
+            card.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                
+                const audioUrl = this.getAttribute('data-audio');
+                if (!audioUrl) return;
+
+                // Create audio element if needed
+                if (!audio) {
+                    audio = new Audio(audioUrl);
+                    audio.volume = 1;
+                }
+
+                // Start timer for long press (300ms)
+                pressTimer = setTimeout(() => {
+                    // Stop any currently playing audio
+                    if (currentAudio && currentAudio !== audio) {
+                        fadeOutAudio(currentAudio, 300);
+                        document.querySelectorAll('.song-card').forEach(c => c.classList.remove('playing'));
+                    }
+
+                    // Play this audio
+                    audio.currentTime = 0;
+                    audio.volume = 1;
+                    audio.play();
+                    currentAudio = audio;
+                    this.classList.add('playing');
+
+                    // Stop after 20 seconds
+                    setTimeout(() => {
+                        if (audio && !audio.paused) {
+                            fadeOutAudio(audio, 500);
+                            this.classList.remove('playing');
+                        }
+                    }, 60000);
+                }, 300);
+            });
+
+            card.addEventListener('touchend', function(e) {
+                e.preventDefault();
+                
+                // Clear timer
+                if (pressTimer) {
+                    clearTimeout(pressTimer);
+                    pressTimer = null;
+                }
+
+                // If audio is playing, fade it out
+                if (audio && !audio.paused) {
+                    fadeOutAudio(audio, 500);
+                    this.classList.remove('playing');
+                }
+            });
+
+            card.addEventListener('touchcancel', function(e) {
+                e.preventDefault();
+                
+                if (pressTimer) {
+                    clearTimeout(pressTimer);
+                    pressTimer = null;
+                }
+
+                if (audio && !audio.paused) {
+                    fadeOutAudio(audio, 500);
+                    this.classList.remove('playing');
+                }
+            });
+
+            // Desktop support
+            card.addEventListener('mousedown', function(e) {
+                const audioUrl = this.getAttribute('data-audio');
+                if (!audioUrl) return;
+
+                if (!audio) {
+                    audio = new Audio(audioUrl);
+                    audio.volume = 1;
+                }
+
+                pressTimer = setTimeout(() => {
+                    if (currentAudio && currentAudio !== audio) {
+                        fadeOutAudio(currentAudio, 300);
+                        document.querySelectorAll('.song-card').forEach(c => c.classList.remove('playing'));
+                    }
+
+                    audio.currentTime = 0;
+                    audio.volume = 1;
+                    audio.play();
+                    currentAudio = audio;
+                    this.classList.add('playing');
+
+                    setTimeout(() => {
+                        if (audio && !audio.paused) {
+                            fadeOutAudio(audio, 500);
+                            this.classList.remove('playing');
+                        }
+                    }, 20000);
+                }, 300);
+            });
+
+            card.addEventListener('mouseup', function(e) {
+                if (pressTimer) {
+                    clearTimeout(pressTimer);
+                    pressTimer = null;
+                }
+
+                if (audio && !audio.paused) {
+                    fadeOutAudio(audio, 500);
+                    this.classList.remove('playing');
+                }
+            });
+
+            card.addEventListener('mouseleave', function(e) {
+                if (pressTimer) {
+                    clearTimeout(pressTimer);
+                    pressTimer = null;
+                }
+
+                if (audio && !audio.paused) {
+                    fadeOutAudio(audio, 500);
+                    this.classList.remove('playing');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
